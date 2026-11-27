@@ -1,0 +1,74 @@
+name: Bug Report
+description: Report a bug, crash, visual overlap, or missing league/stat in Live Stats Hub
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with **Live Stats Hub**! Please fill out the details below so we can reproduce and fix it quickly.
+  - type: input
+    id: version
+    attributes:
+      label: Live Stats Hub Version
+      description: Which version are you using?
+      placeholder: "e.g. v1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Game Mode
+      options:
+        - Master League (European Calendar)
+        - Master League (South American / Calendar Year)
+        - Become a Legend
+        - In-Match (Ex-Club Boo)
+        - Startup / Main Menu
+    validations:
+      required: true
+  - type: input
+    id: patch
+    attributes:
+      label: Patch & Sider Version
+      description: Patch name/version (if any) and Sider version.
+      placeholder: "e.g. Vanilla / Football Life / SmokePatch / BMPES + Sider 7.3.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: input_device
+    attributes:
+      label: Controller / Input Device
+      options:
+        - Xbox (XInput)
+        - PlayStation (DualShock 4 / DualSense)
+        - Nintendo Switch Pro
+        - Generic DirectInput / USB
+        - Keyboard & Mouse
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Mod Language
+      options:
+        - English (EN)
+        - Portuguese (PT-BR)
+        - Spanish (ES)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and exact steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Log Output (LiveStatsHub.log)
+      description: Paste the last lines of `modules/LiveStatsHub/LiveStatsHub.log` (remove any personal file paths if present).
+      render: text
+    validations:
+      required: false

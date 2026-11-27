@@ -1,0 +1,37 @@
+name: Feature Request / Suggestion
+description: Suggest a new feature, stat, league improvement, or UI enhancement for Live Stats Hub
+title: "[Suggestion]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make **Live Stats Hub** even better? Share it below!
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of the Mod
+      options:
+        - Master League Home Carousel & Overlay
+        - Fullscreen Stats Hub & Tabs
+        - Real Career History & Ex-Clubs
+        - Dynamic Ex-Club Crowd Boos
+        - Controller / Keyboard Shortcuts
+        - Translations / Languages
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Describe your suggestion
+      description: Explain what you would like to see added or improved and how it helps during a career.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra context or mockups
+      description: Optional screenshots, examples, or additional notes.
+    validations:
+      required: false

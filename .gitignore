@@ -1,0 +1,23 @@
+# Live Stats Hub — Public Repository Allowlist
+# Only dist/ (DLL + Lua), preview/, LICENSE, README*.md, .github/, and .gitignore are tracked.
+
+# Ignore everything at root by default
+/*
+
+# Explicitly allow only public repository items
+!.gitignore
+!LICENSE
+!README.md
+!README.pt-BR.md
+!README.es.md
+!.github/
+!preview/
+!dist/
+
+# Inside dist/, exclude MSVC linker artifacts (.lib / .exp / .pdb) and any runtime data
+dist/**/*.lib
+dist/**/*.exp
+dist/**/*.pdb
+dist/**/*.log
+dist/**/data/
+dist/**/cache_tm/
