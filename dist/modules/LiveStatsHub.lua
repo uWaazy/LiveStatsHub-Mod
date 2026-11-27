@@ -20,16 +20,18 @@ local vol_buf = nil
 local info_buf = nil
 local last_boo_label = ""
 
-if ffi and not ffi._ush_cdef_v3 then
+if ffi and not ffi._ush_cdef_v4 then
     ffi.cdef[[
         int  ush_start(const char* base_dir);
         int  ush_ensure_hook(void);
         void ush_set_in_match(int in_match);
         void ush_toggle(void);
         int  ush_poll_ex_boo(unsigned int home_tid, unsigned int away_tid, float* out_vol, char* out_info, int info_sz);
+        int  ush_get_update_banner(char* out_buf, int buf_sz);
+        int  ush_trigger_update(void);
         void ush_stop(void);
     ]]
-    ffi._ush_cdef_v3 = true
+    ffi._ush_cdef_v4 = true
 end
 
 local function stop_boo_audio()
@@ -110,7 +112,11 @@ function m.context_reset(ctx)
 end
 
 function m.key_down(ctx, vkey)
-    if vkey == 0x7A then
+    if vkey == 0x55 then
+        if dll and started and dll.ush_trigger_update then
+            dll.ush_trigger_update()
+        end
+    elseif vkey == 0x7A then
         boo_enabled = not boo_enabled
         if not boo_enabled then
             stop_boo_audio()
@@ -180,7 +186,16 @@ end
 
 function m.overlay_on(ctx)
     local boo_st = boo_enabled and "ON" or "OFF"
-    return "Live Stats Hub v" .. m.version .. " | [F7]/[L3+R3] Hub | [F8] Lang | [F11] Ex-Club Boo: " .. boo_st
+    local base = "Live Stats Hub v" .. m.version .. " | [F7]/[L3+R3] Hub | [F8] Lang | [F11] Ex-Club Boo: " .. boo_st
+    if dll and started and info_buf and dll.ush_get_update_banner then
+        if dll.ush_get_update_banner(info_buf, 256) == 1 then
+            local msg = ffi.string(info_buf)
+            if msg ~= "" then
+                return base .. "\n>>> " .. msg .. " <<<"
+            end
+        end
+    end
+    return base
 end
 
 function m.init(ctx)
